@@ -1,0 +1,24 @@
+{
+  "name": "@crowback/identity",
+  "version": "1.0.0",
+  "description": "Avvy Domains subname issuance for Crowback providers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "ethers": "^6.9.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  },
+  "notes": {
+    "avvy": "Install @avvy/client when Avvy Domains SDK is available for testnet"
+  }
+}
