@@ -1,0 +1,25 @@
+{
+  "name": "@crowback/agent",
+  "version": "1.0.0",
+  "description": "ChatGPT-powered AI agent for Crowback provider discovery and x402 payments",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "chat": "ts-node src/cli.ts"
+  },
+  "dependencies": {
+    "openai": "^4.73.0",
+    "axios": "^1.6.0",
+    "ethers": "^6.9.0",
+    "dotenv": "^16.3.1",
+    "readline": "^1.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  }
+}
