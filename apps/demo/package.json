@@ -1,0 +1,21 @@
+{
+  "name": "@crowback/demo",
+  "version": "1.0.0",
+  "description": "Crowback hackathon demo script",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "ts-node src/demo.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0",
+    "openai": "^4.73.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  }
+}

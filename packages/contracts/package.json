@@ -1,0 +1,26 @@
+{
+  "name": "@crowback/contracts",
+  "version": "1.0.0",
+  "description": "Crowback smart contracts on Avalanche C-Chain",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts --network fuji",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "verify": "hardhat verify --network fuji",
+    "node": "hardhat node"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition-ethers": "^3.0.9",
+    "@types/node": "^20.10.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.16.0",
+    "hardhat": "^3.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

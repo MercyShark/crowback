@@ -1,0 +1,42 @@
+type Provider @entity {
+  id: ID!                      # provider wallet address
+  domain: String!
+  avvySubname: String!
+  wallet: Bytes!
+  category: String!
+  tags: [String!]!
+  pricePerRequest: BigInt!
+  registeredAt: BigInt!
+  totalEarned: BigInt!
+  requestCount: BigInt!
+  active: Boolean!
+  payments: [Payment!]! @derivedFrom(field: "provider")
+}
+
+type Payment @entity {
+  id: ID!                      # txHash-logIndex
+  agent: Bytes!
+  provider: Provider!
+  amount: BigInt!
+  requestId: Bytes!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+type AgentStats @entity {
+  id: ID!                      # agent wallet address
+  totalSpent: BigInt!
+  requestCount: BigInt!
+  firstSeen: BigInt!
+  lastSeen: BigInt!
+}
+
+type DailyStats @entity {
+  id: ID!                      # YYYYMMDD
+  date: BigInt!
+  totalPayments: BigInt!
+  totalVolume: BigInt!
+  uniqueAgents: BigInt!
+  uniqueProviders: BigInt!
+}

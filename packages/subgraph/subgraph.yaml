@@ -1,0 +1,54 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: CrowbackRegistry
+    network: avalanche-fuji
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: CrowbackRegistry
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Provider
+        - Payment
+        - AgentStats
+        - DailyStats
+      abis:
+        - name: CrowbackRegistry
+          file: ./abis/CrowbackRegistry.json
+      eventHandlers:
+        - event: ProviderRegistered(indexed address,string,string,string,uint256,uint256)
+          handler: handleProviderRegistered
+        - event: ProviderUpdated(indexed address,string,string,uint256)
+          handler: handleProviderUpdated
+        - event: ProviderDeactivated(indexed address,string)
+          handler: handleProviderDeactivated
+        - event: PaymentRecorded(indexed address,indexed address,uint256,uint256)
+          handler: handlePaymentRecorded
+      file: ./src/registry.ts
+  - kind: ethereum
+    name: CrowbackFacilitator
+    network: avalanche-fuji
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: CrowbackFacilitator
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Payment
+        - AgentStats
+      abis:
+        - name: CrowbackFacilitator
+          file: ./abis/CrowbackFacilitator.json
+      eventHandlers:
+        - event: PaymentSettled(indexed address,indexed address,uint256,bytes32)
+          handler: handlePaymentSettled
+      file: ./src/facilitator.ts

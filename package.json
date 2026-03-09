@@ -1,0 +1,25 @@
+{
+  "name": "crowback",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Payment & Identity Layer for the Agentic Web",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace @crowback/web dev\" \"yarn workspace @crowback/agent dev\"",
+    "build": "yarn workspaces run build",
+    "deploy:contracts": "yarn workspace @crowback/contracts deploy",
+    "deploy:subgraph": "yarn workspace @crowback/subgraph deploy",
+    "test": "yarn workspaces run test",
+    "demo": "yarn workspace @crowback/demo start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

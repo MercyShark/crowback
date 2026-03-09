@@ -1,0 +1,17 @@
+{
+  "name": "@crowback/subgraph",
+  "version": "1.0.0",
+  "description": "Crowback The Graph subgraph for Avalanche provider discovery",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ crowback/providers",
+    "deploy:studio": "graph deploy --studio crowback-providers",
+    "create-local": "graph create --node http://localhost:8020/ crowback/providers",
+    "deploy:local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 crowback/providers"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.68.0",
+    "@graphprotocol/graph-ts": "^0.32.0"
+  }
+}
